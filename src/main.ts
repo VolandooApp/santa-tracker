@@ -95,6 +95,7 @@ const interpolateLocations = (
         lon: number;
     }[] = [];
 
+    const currentYear = new Date().getUTCFullYear();
     for (let i = 0; i < data.length - 1; i++) {
         const start = data[i];
         const end = data[i + 1];
@@ -116,8 +117,7 @@ const interpolateLocations = (
             const interpolatedTimestamp = start.dep + second * 1000;
 
             const date = new Date(interpolatedTimestamp);
-            // set year to 2025
-            date.setFullYear(2025);
+            date.setUTCFullYear(currentYear);
             results.push({
                 seconds: date.valueOf() / 1000,
                 status: second === secondsDiff ? "landed" : "flying",
